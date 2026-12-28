@@ -29,7 +29,8 @@ Without PulseView: `pip install numpy pyusb libusb-package`, then `python fw/sla
 
 ## Warnings
 - **Do not load the old `sysclk-sla5032.bit` from 2014** on a 2019A board. It drives 28 outputs that are connected to something else. The launcher above makes sure that our file is used.
-- The inputs have only been tested with 3.3 V. The threshold is about 1.5 V.
+- **Do not connect more than 3.3 V directly to an input, and no negative voltages.** For 5 V signals, see [Input circuit and voltage limits](#input-circuit-and-voltage-limits). The ±50 V in the sigrok wiki does not hold as a continuous voltage on the 2019A board.
+- The threshold was first measured to about 1.5 V, but on 2026-12-28 CH0 read high already at 0.9 V. The exact level is not settled.
 - Loose wires give crosstalk with fast signals: use short wires and several grounds.
 - The channels are within about ±2 ns of each other, but CH0 is up to 3 ns ahead of the others.
 
@@ -76,6 +77,29 @@ fw/ise/ise.sh run bash sla/build.sh sim
 
 ## The hardware
 Cypress FX2 (USB), Xilinx Spartan-6 XC6SLX16-2 FTG256, two DDR2 chips, 24C64 EEPROM and ATmega8A.
+
+### Input circuit and voltage limits
+Measured on one unit on 2026-12-28. The resistors were measured on one channel with a multimeter, the current on CH0. The other channels look the same. How the parts are connected is read from a photo and the measurements, not traced.
+
+```
+CHx -- 40 ohm --+-- 40 ohm --+--+--+-- FPGA
+                +---- C -----+  |  |
+                          100 k  V05 (protection)
+                                |  |
+                               GND GND
+```
+
+- CH0 draws current as a plain 100 kΩ up to 4.0 V on the pin, the highest level tried. Nothing in the protection starts to conduct below that.
+- There is only 80 Ω in series and practically no attenuation. At 50 V the current would be about 0.5 A and burn the resistors.
+- The protection is marked `V05`, probably an SRV05-4 made for 5 V lines. It is not expected to hold 5 V down to a level that suits the FPGA.
+
+| Signal | Connection |
+|---|---|
+| Up to 3.3 V | Direct |
+| 5 V | 10 kΩ in series and 20 kΩ from the channel to GND, one pair per channel. Gives about 3.1 V on the pin |
+| Above 5 V, or negative | Not with this divider |
+
+The divider is tested with steady levels up to 4.5 V in (2.8 V on the pin). The value for 5 V is calculated. Fast signals through it are not tested, so use a level shifter for those.
 
 ## Sources
 - [sigrok: Sysclk SLA5032](https://sigrok.org/wiki/Sysclk_SLA5032) and the driver `sysclk-sla5032` in [libsigrok](https://github.com/sigrokproject/libsigrok)
