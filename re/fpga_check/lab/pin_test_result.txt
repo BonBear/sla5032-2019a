@@ -1,0 +1,76 @@
+
+=== PROG_B low: FPGA held in reset ===
+pin            driven to 0                        driven to 1                        other pins that moved
+PA0 DIN        stays (21 ms)                      stays (21 ms)                      -
+PA1 CCLK       returns after ~0.3us               stays (21 ms)                      -
+PA2 SLOE       returns after 21ms                 stays (21 ms)                      00100000
+PA5 FIFOADR1   returns after 21ms                 stays (21 ms)                      00000100
+PA6 PKTEND     returns after ~0.3us               stays (21 ms)                      -
+PB0 FD0        returns after 21ms                 stays (21 ms)                      -
+PB1 FD1        stays (21 ms)                      stays (21 ms)                      -
+PB2 FD2        returns after 21ms                 stays (21 ms)                      -
+PB3 FD3        stays (21 ms)                      stays (21 ms)                      -
+PB4 FD4        stays (21 ms)                      stays (21 ms)                      -
+PB5 FD5        stays (21 ms)                      stays (21 ms)                      -
+PB6 FD6        stays (21 ms)                      stays (21 ms)                      -
+PB7 FD7        stays (21 ms)                      stays (21 ms)                      -
+PD0 FD8        returns after 21ms                 stays (21 ms)                      -
+PD1 FD9        stays (21 ms)                      stays (21 ms)                      -
+PD2 FD10       stays (21 ms)                      stays (21 ms)                      -
+PD3 FD11       stays (21 ms)                      stays (21 ms)                      -
+PD4 FD12       returns after 21ms                 stays (21 ms)                      -
+PD5 FD13       returns after 21ms                 stays (21 ms)                      -
+PD6 FD14       returns after 21ms                 stays (21 ms)                      -
+PD7 FD15       stays (21 ms)                      stays (21 ms)                      -
+
+=== PROG_B high: FPGA empty ===
+pin            driven to 0                        driven to 1                        other pins that moved
+PA0 DIN        stays (21 ms)                      stays (21 ms)                      -
+PA1 CCLK       returns after ~0.3us               stays (21 ms)                      -
+PA2 SLOE       returns after 21ms                 stays (21 ms)                      00100000
+PA5 FIFOADR1   returns after 21ms                 stays (21 ms)                      00000100
+PA6 PKTEND     returns after ~0.3us               stays (21 ms)                      -
+PB0 FD0        returns after 21ms                 stays (21 ms)                      -
+PB1 FD1        stays (21 ms)                      stays (21 ms)                      -
+PB2 FD2        returns after 21ms                 stays (21 ms)                      -
+PB3 FD3        stays (21 ms)                      stays (21 ms)                      -
+PB4 FD4        stays (21 ms)                      stays (21 ms)                      -
+PB5 FD5        stays (21 ms)                      stays (21 ms)                      -
+PB6 FD6        stays (21 ms)                      stays (21 ms)                      -
+PB7 FD7        stays (21 ms)                      stays (21 ms)                      -
+PD0 FD8        returns after 21ms                 stays (21 ms)                      -
+PD1 FD9        stays (21 ms)                      stays (21 ms)                      -
+PD2 FD10       stays (21 ms)                      stays (21 ms)                      -
+PD3 FD11       stays (21 ms)                      stays (21 ms)                      -
+PD4 FD12       returns after 21ms                 stays (21 ms)                      -
+PD5 FD13       returns after 21ms                 stays (21 ms)                      -
+PD6 FD14       returns after 21ms                 stays (21 ms)                      -
+PD7 FD15       stays (21 ms)                      stays (21 ms)                      -
+
+I2C ACK after upload: 0x51
+
+=== PROG_B high: after upload ===
+pin            driven to 0                        driven to 1                        other pins that moved
+PA0 DIN        stays (21 ms)                      returns after ~0.3us               -
+PA1 CCLK       returns after ~0.3us               stays (21 ms)                      -
+PA2 SLOE       returns after 21ms                 stays (21 ms)                      00100000
+PA5 FIFOADR1   returns after 21ms                 stays (21 ms)                      00000100
+PA6 PKTEND     returns after ~0.3us               stays (21 ms)                      -
+PB0 FD0        returns after 21ms                 stays (21 ms)                      -
+PB1 FD1        stays (21 ms)                      stays (21 ms)                      -
+PB2 FD2        returns after 21ms                 stays (21 ms)                      -
+PB3 FD3        stays (21 ms)                      stays (21 ms)                      -
+PB4 FD4        stays (21 ms)                      stays (21 ms)                      -
+PB5 FD5        stays (21 ms)                      stays (21 ms)                      -
+PB6 FD6        stays (21 ms)                      stays (21 ms)                      -
+PB7 FD7        stays (21 ms)                      stays (21 ms)                      -
+PD0 FD8        stays (21 ms)                      stays (21 ms)                      -
+PD1 FD9        stays (21 ms)                      returns after ~0.3us               -
+PD2 FD10       stays (21 ms)                      returns after ~0.3us               -
+PD3 FD11       stays (21 ms)                      stays (21 ms)                      -
+PD4 FD12       stays (21 ms)                      stays (21 ms)                      -
+PD5 FD13       returns after 21ms                 stays (21 ms)                      -
+PD6 FD14       returns after 21ms                 stays (21 ms)                      -
+PD7 FD15       stays (21 ms)                      stays (21 ms)                      -
+
+original firmware back, EEPROM[0] = c26129a0

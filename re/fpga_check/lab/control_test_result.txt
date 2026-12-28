@@ -1,0 +1,10 @@
+empty (after PROG_B pulse)       DIN=-  SLOE=-  FD0=-  FD8=-  FD9=-  FD10=-  FD11=-  FD12=-
+wrong IDCODE                     DIN=-  SLOE=-  FD0=-  FD8=-  FD9=-  FD10=-  FD11=-  FD12=-
+truncated, no START              DIN=-  SLOE=-  FD0=-  FD8=-  FD9=-  FD10=-  FD11=-  FD12=-
+good #1                          DIN=PULLDOWN  SLOE=-  FD0=-  FD8=-  FD9=PULLDOWN  FD10=PULLDOWN  FD11=-  FD12=-
+PROG_B pulse only                DIN=-  SLOE=-  FD0=-  FD8=-  FD9=-  FD10=-  FD11=-  FD12=-
+good #2                          DIN=PULLDOWN  SLOE=-  FD0=-  FD8=-  FD9=PULLDOWN  FD10=PULLDOWN  FD11=-  FD12=-
+wrong IDCODE #2                  DIN=-  SLOE=-  FD0=-  FD8=-  FD9=-  FD10=-  FD11=-  FD12=-
+good #3                          DIN=PULLDOWN  SLOE=-  FD0=-  FD8=-  FD9=PULLDOWN  FD10=PULLDOWN  FD11=-  FD12=-
+
+original firmware back, EEPROM[0] = c26129a0

@@ -1,0 +1,2 @@
+# no line ending conversion: the build scripts run in Linux and break with CRLF
+* -text

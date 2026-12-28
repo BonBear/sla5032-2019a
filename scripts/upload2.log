@@ -1,0 +1,29 @@
+[OK] Verified sync word at 0x69, upload length = 465820 bytes
+
+=== 1. STATUS BEFORE ===
+[READ  REG  2] 0xB377A5FC (b3 77 a5 fc) | configured=False
+
+=== UPLOADING BITSTREAM (465820 bytes, chunk_size=250) ===
+[TX EP 0x04] CMD_INIT_FW_UPLOAD (01)
+[OK] Sent 465820 bytes across 1864 chunks.
+
+=== 2. FPGA UNLOCK (la_cfg_fpga_done + reg14=0) ===
+[READ  MEM 0x0FA0 (4000), 8B] got 4B: b3 77 a5 fc
+python : Traceback (most recent call last):
+At line:1 char:1
++ python sla5032_diag.py 2>&1 | Tee-Object -FilePath upload2.log
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\repo\SLA5032\scripts\sla5032_diag.py", line 166, in <module>
+    main()
+  File "C:\repo\SLA5032\scripts\sla5032_diag.py", line 151, in main
+    reg2 = la_cfg_fpga_done(dev, EEPROM_KEY_ADDR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\repo\SLA5032\scripts\sla5032_diag.py", line 105, in la_cfg_fpga_done
+    done_key = la_read_mem(dev, addr, 8)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\repo\SLA5032\scripts\sla5032_diag.py", line 99, in la_read_mem
+    raise RuntimeError(f"Expected {length} bytes from EEPROM, got {len(resp)}")
+RuntimeError: Expected 8 bytes from EEPROM, got 4

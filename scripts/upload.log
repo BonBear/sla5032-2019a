@@ -1,0 +1,26 @@
+=== 1. BITSTREAM CHECK ===
+File size   : 465669 bytes (header=89 bytes)
+Design (a)  : top.ncd;UserID=0xFFFFFFFF
+FPGA (b)    : 6slx16ftg256
+Date/Time   : 2014/12/24 15:42:53
+Payload     : 465580 bytes | Sync AA995566 offset: 16
+
+=== 2. PROBE REG 2 BEFORE UPLOAD ===
+[TX EP 0x04] CMD_READ_REG(reg=2) -> 03 08 04 (3B)
+[RX EP 0x88] buf=512 -> got 4B: b3 77 a5 fc
+             reg2 (BE) = 0xB377A5FC | FPGA configured = False
+[TX EP 0x04] CMD_READ_REG(reg=2) -> 03 08 04 (3B)
+[RX EP 0x88] buf=4 -> got 4B: b3 77 a5 fc
+             reg2 (BE) = 0xB377A5FC | FPGA configured = False
+
+=== UPLOADING BITSTREAM (465836 bytes, chunk_size=250) ===
+[TX EP 0x04] CMD_INIT_FW_UPLOAD (01)
+[OK] Sent 465836/465836 bytes across 1864 chunks.
+
+=== 3. PROBE REG 2 AFTER UPLOAD ===
+[TX EP 0x04] CMD_READ_REG(reg=2) -> 03 08 04 (3B)
+[RX EP 0x88] buf=512 -> got 4B: b3 77 a5 fc
+             reg2 (BE) = 0xB377A5FC | FPGA configured = False
+[TX EP 0x04] CMD_READ_REG(reg=2) -> 03 08 04 (3B)
+[RX EP 0x88] buf=4 -> got 4B: b3 77 a5 fc
+             reg2 (BE) = 0xB377A5FC | FPGA configured = False

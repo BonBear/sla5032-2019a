@@ -1,0 +1,46 @@
+up: own bitstream runs and answers
+down: own bitstream runs and answers
+
+original firmware back, EEPROM[0] = c26129a0
+floating           C4, A4, B5, A5, D5, C5, B6, A6, F7, E6, C7, A7, D6, C6, B8, A8, C9, A9, B10, A10, E7, E8, E10, C10, D8, C8, C11, F9, D9, B12, C13, A13, F10, E11, B14, A14, D11, D12, M12, M11, T10, N12, P12, N9 (FD5), P9 (FD2), R9 (FD0), T9 (FD1), N8 (FD6), T8 (FD3), P7, M7 (FD9), T7 (FD7), P6 (FD11), T6 (FD10), R5 (FD13), T5 (FD12), P5 (FD14), L8, L7 (FD4), T4 (FD15), M6 (FD8), N6 (IFCLK)
+held low           A11, A12, L10 (FLAGB (CTL1)), R7 (FLAGC (CTL2))
+held high          T11 (M0), N11 (M1), P11 (SDA), M10 (SCL), R3 (INIT_B), T3 (PKTEND (PA6))
+moving             P8 (CLK 100 MHz (U10))
+
+PKTEND (PA6)       T3 (PKTEND (PA6))
+I2C SCL/SDA        P11 (SDA), M10 (SCL)
+FD0                R9 (FD0)
+FD1                T9 (FD1), P6 (FD11), T6 (FD10), R5 (FD13), T5 (FD12), P5 (FD14), T4 (FD15)
+FD2                P9 (FD2)
+FD3                T8 (FD3)
+FD4                L7 (FD4)
+FD5                N9 (FD5)
+FD6                N8 (FD6)
+FD7                T7 (FD7)
+FD8                M6 (FD8)
+FD9                M7 (FD9)
+FD10               T6 (FD10)
+FD11               P6 (FD11)
+FD12               T5 (FD12)
+FD13               R5 (FD13)
+FD14               P5 (FD14)
+FD15               T4 (FD15)
+FLAGA (CTL0)       -
+FLAGB (CTL1)       L10 (FLAGB (CTL1))
+FLAGC (CTL2)       R7 (FLAGC (CTL2))
+IFCLK              N6 (IFCLK)
+P8: 99.998, 99.984 MHz (internal clock 54.656, 54.656 MHz, measured against the FX2 crystal)
+up I2C idle/held/after: {'M10': (True, False, True), 'P11': (True, True, True)} -> SCL is the one held low
+up FD1 pulsed to 0, try 0: T9 (FD1), P8 (CLK 100 MHz (U10))
+up FD1 pulsed to 0, try 1: T9 (FD1), P8 (CLK 100 MHz (U10))
+up FD1 pulsed to 0, try 2: T9 (FD1), P8 (CLK 100 MHz (U10))
+up FD1 pulsed to 1, try 0: P8 (CLK 100 MHz (U10))
+up FD1 pulsed to 1, try 1: P8 (CLK 100 MHz (U10))
+up FD1 pulsed to 1, try 2: P8 (CLK 100 MHz (U10))
+down I2C idle/held/after: {'M10': (True, False, True), 'P11': (True, True, True)} -> SCL is the one held low
+down FD1 pulsed to 0, try 0: P8 (CLK 100 MHz (U10))
+down FD1 pulsed to 0, try 1: P8 (CLK 100 MHz (U10))
+down FD1 pulsed to 0, try 2: P8 (CLK 100 MHz (U10))
+down FD1 pulsed to 1, try 0: T9 (FD1), P8 (CLK 100 MHz (U10))
+down FD1 pulsed to 1, try 1: T9 (FD1), P8 (CLK 100 MHz (U10))
+down FD1 pulsed to 1, try 2: T9 (FD1), P8 (CLK 100 MHz (U10))

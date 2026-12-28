@@ -1,0 +1,17 @@
+# from ../sla/sla.ucf
+CONFIG VCCAUX = "3.3";
+NET "clk100" LOC = "P8" | IOSTANDARD = LVCMOS33;
+NET "scl" LOC = "M10" | IOSTANDARD = LVCMOS33;
+NET "sda" LOC = "P11" | IOSTANDARD = LVCMOS33 | DRIVE = 6 | SLEW = SLOW;
+NET "ifclk" LOC = "N6" | IOSTANDARD = LVCMOS33 | DRIVE = 8 | SLEW = SLOW;
+NET "ep6sel" LOC = "M9" | IOSTANDARD = LVCMOS33 | DRIVE = 8 | SLEW = SLOW;
+NET "slrd_n" LOC = "P4" | IOSTANDARD = LVCMOS33 | DRIVE = 8 | SLEW = SLOW;
+NET "slwr_n" LOC = "N5" | IOSTANDARD = LVCMOS33 | DRIVE = 8 | SLEW = SLOW;
+NET "clk100" TNM_NET = "clk100"; TIMESPEC "TS_clk100" = PERIOD "clk100" 10 ns;
+NET "clk100" TNM_NET = "clk100";
+TIMESPEC TS_clk100 = PERIOD "clk100" 10 ns HIGH 50%;
+# settings and results are still when the other side looks at them; starts and status go through synchronisers
+NET "clk25" TNM_NET = FFS "T25";
+NET "clk" TNM_NET = FFS "TLOG";
+TIMESPEC TS_a = FROM "T25" TO "TLOG" TIG;
+TIMESPEC TS_b = FROM "TLOG" TO "T25" TIG;
