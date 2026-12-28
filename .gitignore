@@ -6,6 +6,7 @@ fw/ddr/mig/ddr/
 fw/ddr/mig/ddr_pair.v
 fw/ddr/mig/ddr_mem.ucf
 fw/ise/licenses/
+fw/ise/install.log
 fw/ise/mac.local
 fw/.home/
 # build results, except the finished capture bitstreams

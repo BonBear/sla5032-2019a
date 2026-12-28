@@ -39,7 +39,7 @@ The EEPROM is not touched. The backup is in `../sla5032_eeprom_backup_8k.bin` (n
 - **pinfinder:** only RDY0 (P4) and RDY1 (N5) are outputs, and the script refuses to load if ISE's `.pad` report shows anything else.
   Build: `fw/ise/ise.sh run bash pinfinder/build.sh up|down|float|low` (about 35 s). Run: `python fw/pinfinder/pinfinder.py`. Simulation: `build.sh sim`.
 - The ISE agreement (4b) forbids reverse engineering files that ISE has created. Use ISE's own reports (`.pad`) for our bitstreams, not `iob_decode.py`.
-- **ISE in Docker:** `fw/ise/ise.sh check` checks the installer file and `fw/ise/ise.sh run <command>` runs in the container with `fw/` as `/work`.
+- **ISE in Docker:** `fw/ise/ise.sh check` checks the installer file, `fw/ise/ise.sh install` installs ISE and `fw/ise/ise.sh run <command>` runs in the container with `fw/` as `/work`.
   Image `sla5032-ise:base` (Ubuntu 14.04), volume `ise147` = `/opt/Xilinx`. The container has a fixed MAC address (the licence's host ID, in `fw/ise/mac.local`) and no internet access.
 
 ### Earlier state (2026-12-10)
