@@ -2,7 +2,8 @@
  *
  * That libusb turns on the pipe policy RAW_IO for every endpoint. With RAW_IO Windows only accepts reads that are a multiple of the
  * packet size (512), so sigrok's 4-byte register reads fail with "Incorrect function". libusb loads "libusbK" by name and
- * therefore finds this DLL first when it lies next to the program. Everything is passed on to the real one in System32, except the RAW_IO setting.
+ * therefore finds this DLL first when it lies next to the program. For a device with the WinUSB driver everything is passed on to Windows' own
+ * winusb.dll, except the RAW_IO setting. Other drivers go to the real libusbK.dll in System32, which only exists if such a driver was installed.
  *
  * It also empties the data pipe before each read-out. A program that is stopped in the middle of a read-out leaves data in the FX2, and
  * sigrok would silently take it for the start of the next capture, shifting everything after it.
@@ -17,6 +18,7 @@
 #define EP_CMD 0x04
 #define EP_DATA 0x86
 #define DRIVERS 8
+#define DRV_WINUSB 2                    /* KUSB_DRVID_WINUSB */
 
 typedef BOOL (WINAPI *policy_t)(HANDLE, UCHAR, ULONG, ULONG, PVOID);
 typedef BOOL (WINAPI *getproc_t)(PVOID *, INT, INT);
@@ -96,17 +98,36 @@ static void before_write(int n, HANDLE h, UCHAR pipe, const UCHAR *b, ULONG len)
 WRAPW(0) WRAPW(1) WRAPW(2) WRAPW(3) WRAPW(4) WRAPW(5) WRAPW(6) WRAPW(7)
 static const pipe_t wrapped_write[DRIVERS] = { write0, write1, write2, write3, write4, write5, write6, write7 };
 
+static FARPROC from(HMODULE *dll, const char *file, const char *name)
+{
+    char path[MAX_PATH + 16];
+    if (!*dll) {
+        UINT n = GetSystemDirectoryA(path, MAX_PATH);
+        if (!n || n >= MAX_PATH) return NULL;
+        lstrcatA(path, file);
+        *dll = LoadLibraryA(path);
+    }
+    return *dll ? GetProcAddress(*dll, name) : NULL;
+}
+
 static FARPROC real(const char *name)
 {
     static HMODULE dll;
-    char path[MAX_PATH + 16];
-    if (!dll) {
-        UINT n = GetSystemDirectoryA(path, MAX_PATH);
-        if (!n || n >= MAX_PATH) return NULL;
-        lstrcatA(path, "\\libusbK.dll");
-        dll = LoadLibraryA(path);
-    }
-    return dll ? GetProcAddress(dll, name) : NULL;
+    return from(&dll, "\\libusbK.dll", name);
+}
+
+/* WinUSB's functions by libusbK's numbers (KUSB_FNID_...); NULL where WinUSB has none */
+static FARPROC winusb(int function)
+{
+    static HMODULE dll;
+    static const char *const names[] = {
+        NULL, "WinUsb_Free", NULL, NULL, NULL, NULL, "WinUsb_GetDescriptor", "WinUsb_ControlTransfer", "WinUsb_SetPowerPolicy", "WinUsb_GetPowerPolicy",
+        NULL, NULL, NULL, "WinUsb_Initialize", NULL, "WinUsb_GetAssociatedInterface", NULL, "WinUsb_QueryInterfaceSettings",
+        "WinUsb_QueryDeviceInformation", "WinUsb_SetCurrentAlternateSetting", "WinUsb_GetCurrentAlternateSetting", "WinUsb_QueryPipe",
+        "WinUsb_SetPipePolicy", "WinUsb_GetPipePolicy", "WinUsb_ReadPipe", "WinUsb_WritePipe", "WinUsb_ResetPipe", "WinUsb_AbortPipe", "WinUsb_FlushPipe",
+        NULL, NULL, NULL, "WinUsb_GetOverlappedResult" };
+    if (function < 0 || function >= (int)(sizeof names / sizeof names[0]) || !names[function]) return NULL;
+    return from(&dll, "\\winusb.dll", names[function]);
 }
 
 EXPORT VOID WINAPI LibK_GetVersion(PVOID version)
@@ -117,8 +138,14 @@ EXPORT VOID WINAPI LibK_GetVersion(PVOID version)
 
 EXPORT BOOL WINAPI LibK_GetProcAddress(PVOID *address, INT driver, INT function)
 {
-    getproc_t f = (getproc_t)real("LibK_GetProcAddress");
-    if (!f || !f(address, driver, function)) return FALSE;
+    if (driver == DRV_WINUSB) {
+        *address = (PVOID)winusb(function);
+        if (!*address) return FALSE;
+    } else {
+        getproc_t f = (getproc_t)real("LibK_GetProcAddress");
+        *address = NULL;
+        if (!f || !f(address, driver, function)) return FALSE;
+    }
     if (driver < 0 || driver >= DRIVERS) return TRUE;
     if (function == FN_SET_PIPE_POLICY) {
         real_policy[driver] = (policy_t)*address;

@@ -171,10 +171,11 @@ Continuity tests are done **only with the board unpowered** (USB unplugged).
   `sla_test.py` tests both variants. Version 3 (block RAM only) is in `fw/sla/v3/`.
 - **Step 4 done (2026-12-28): direct control from PulseView and sigrok-cli** (`fw/pulseview/`).
   - `libusbK_shim.c` becomes a small `libusbK.dll` that lies beside the program in a copy of sigrok (`pulseview/`, outside git). It passes everything
-    to the real DLL in System32 except the setting RAW_IO, and empties the USB buffer before each read-out (see below). The installed PulseView, the USB driver and Windows are not changed.
+    to Windows' own `winusb.dll` except the setting RAW_IO, and empties the USB buffer before each read-out (see below). The installed PulseView, the USB driver and Windows are not changed.
   - Install: `fw/pulseview/install.ps1`. Start: `fw/pulseview/PulseView-SLA5032.cmd` (points out our bitstream, so that the original from 2014 is never loaded).
   - `sla_top.v` version 5: **one** bitstream, `build/sla.bit`, that switches its clock between 500 and 400 MHz by itself. All 15 rates that sigrok-cli was tried with (500 MS/s to 100 kS/s) work.
     `sla_500.bit` and `sla_400.bit` are no longer needed. The switching buffer must be at BUFGMUX_X2Y11, the only one with a direct path from the clock pin P8.
+  - Ready-made package for others, without Visual Studio: `fw/pulseview/release/make_release.py`.
   - Evidence: `fw/pulseview/sigrok_test.py` (every sample checked against the counter) and `fw/sla/sla_test.py`.
   - sigrok's driver rounds the number of samples down to whole 256.
   - **Interrupted read-out:** if a program is stopped in the middle of a read-out, data stays in the FX2, and the next capture was shifted or garbage without any error message.

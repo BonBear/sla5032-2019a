@@ -14,17 +14,16 @@ The bitstream is only loaded into the FPGA's working memory and is gone when USB
 
 ## Getting started (Windows)
 1. Check that the board is marked `SLA5032_2019A` and that the USB ID is `2961:66B0`. **Do not use the bitstream on other revisions**, since their pins are different.
-2. Install [sigrok-cli and PulseView](https://sigrok.org/wiki/Downloads) in `C:\Program Files\sigrok\`.
+2. Install [sigrok-cli and PulseView](https://sigrok.org/wiki/Downloads) (64-bit nightly builds) in `C:\Program Files\sigrok\`.
 3. Change the device's USB driver to **WinUSB** with Zadig (comes with PulseView).
-4. Install Visual Studio Build Tools (C++), which builds the DLL.
-5. Run once:
+4. Download the zip file from the [latest release](https://github.com/BonBear/sla5032-2019a/releases/latest), unpack it and run `Install.cmd`. It makes its own copy of sigrok beside itself. The installed version is not changed.
+5. Start with `PulseView-SLA5032.cmd`. The ordinary PulseView shortcut cannot open the device.
 
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File fw\pulseview\install.ps1
-   ```
+**From the source code instead:** install Visual Studio Build Tools (C++), which builds the DLL, and run this once. The copy of sigrok ends up in `pulseview\`. Start with `fw\pulseview\PulseView-SLA5032.cmd`.
 
-   The script makes its own copy of sigrok in the folder `pulseview\`. The installed version is not changed.
-6. Start with `fw\pulseview\PulseView-SLA5032.cmd`. The ordinary PulseView shortcut cannot open the device.
+```powershell
+powershell -ExecutionPolicy Bypass -File fw\pulseview\install.ps1
+```
 
 Without PulseView: `pip install numpy pyusb libusb-package`, then `python fw/sla/sla_capture.py out.sr --rate 500M --samples 1M`.
 

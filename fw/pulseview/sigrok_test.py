@@ -1,7 +1,7 @@
 """Prove sigrok's own driver against the analyzer: sigrok-cli (copy with our libusbK.dll) loads the bitstream into an empty FPGA,
 then captures the built-in counter at every rate, with and without trigger. Nothing permanent is written; the EEPROM is only read.
 
-    python sigrok_test.py
+    python sigrok_test.py [folder]     folder = an unpacked and installed release package, instead of the repository
 """
 import os
 import subprocess
@@ -13,8 +13,9 @@ import numpy as np
 R = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(R / "fw/sla")]
 import sla_test as T                                                            # noqa: E402
-CLI = R / "pulseview/sigrok-cli/sigrok-cli.exe"
-ENV = dict(os.environ, SIGROK_FIRMWARE_DIR=str(R / "fw/sla/build/firmware"))
+PKG = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None
+CLI = (PKG / "sigrok" if PKG else R / "pulseview") / "sigrok-cli/sigrok-cli.exe"
+ENV = dict(os.environ, SIGROK_FIRMWARE_DIR=str(PKG / "firmware" if PKG else R / "fw/sla/build/firmware"))
 OUT = Path(tempfile.gettempdir()) / "sigrok_test.bin"
 MHZ = 10**6
 
